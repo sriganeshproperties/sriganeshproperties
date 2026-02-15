@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sri Ganesh Properties</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #8B0000;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #222;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .upload-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        .videos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        video {
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #8B0000;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sri Ganesh Properties</h1>
+    <p>Your Trusted Property Dealer</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Properties</a>
+    <a href="#">Upload Video</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+    <div class="upload-section">
+        <h2>Upload Property Video</h2>
+        <input type="file" id="videoUpload" accept="video/*" multiple>
+    </div>
+
+    <div class="videos" id="videoContainer">
+        <!-- Uploaded videos will appear here -->
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Sri Ganesh Properties | All Rights Reserved</p>
+</footer>
+
+<script>
+    const videoUpload = document.getElementById("videoUpload");
+    const videoContainer = document.getElementById("videoContainer");
+
+    videoUpload.addEventListener("change", function() {
+        const files = this.files;
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const videoURL = URL.createObjectURL(file);
+
+            const videoElement = document.createElement("video");
+            videoElement.src = videoURL;
+            videoElement.controls = true;
+
+            videoContainer.appendChild(videoElement);
+        }
+    });
+</script>
+
+</body>
+</html>
+
